@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700&family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#06192a;--fg:#fff;--soft:rgba(255,255,255,.78);--mute:rgba(255,255,255,.58);--rule:rgba(255,255,255,.18);--wa:#5fd394}
+:root{--deep:#06192a;--fg:#fff;--soft:rgba(255,255,255,.78);--mute:rgba(255,255,255,.58);--rule:rgba(255,255,255,.18);--wa:rgba(255,255,255,.7)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;background:var(--deep)}
 body{min-height:100svh;background:var(--deep);color:var(--fg);font:400 17px/1.7 Tajawal,"Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;overflow-x:hidden}
@@ -18,25 +18,49 @@ html[lang=en] body{font-family:"Source Sans 3",system-ui,sans-serif;line-height:
 .d{font-family:Almarai,system-ui,sans-serif}
 html[lang=en] .d{font-family:Manrope,system-ui,sans-serif}
 /* cover image, as on the printed handout */
-.bg{position:absolute;inset:0 0 auto 0;height:78svh;min-height:520px;background:url(cover.jpg) center 30%/cover;z-index:0}
+.bg{position:absolute;inset:0 0 auto 0;height:56svh;min-height:380px;background:url(cover.jpg) center 30%/cover;z-index:0}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--deep) 4%,rgba(6,25,42,.9) 38%,rgba(6,25,42,.35) 100%)}
 .page{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
 .bar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);letter-spacing:.02em}
 .lang{background:none;border:1px solid var(--rule);color:var(--soft);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;min-height:34px;transition:border-color .2s ease,color .2s ease}
 .lang:hover{border-color:rgba(255,255,255,.45);color:#fff}
-.id{margin-top:auto;padding-top:22vh}
+.id{padding-top:12vh}
 .av{width:84px;height:84px;border-radius:50%;background:#dfe5ea url(photo.jpg) center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 10px 30px rgba(0,0,0,.35);margin-bottom:22px}
 h1{font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.005em;text-wrap:balance}
 html[lang=ar] h1{line-height:1.35}
 .role{color:var(--soft);font-size:16px;margin-top:8px;text-wrap:pretty}
 .ev{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute);font-size:13.5px;text-wrap:balance}
 .ev b{display:block;color:var(--soft);font-weight:700;font-size:15px;margin-bottom:2px}
-.ask{margin-top:38px}
-.wah{display:flex;align-items:center;gap:14px}.wl{width:46px;height:46px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(37,211,102,.25)}.wl svg{width:26px;height:26px}.num{color:var(--soft);font-size:14px;margin-top:2px;text-align:start}html[dir=rtl] .num{text-align:right}
+.ideas{margin-top:38px}
+.ideas h2{font-size:20px;font-weight:700;line-height:1.4;text-wrap:balance}
+
+.sp p{color:var(--soft);font-size:15.5px;margin-top:10px;text-wrap:pretty}
+.ideas ol{list-style:none;margin-top:16px;border-bottom:1px solid var(--rule)}
+.ideas li{display:flex;gap:14px;padding:13px 4px;border-top:1px solid var(--rule)}
+.ideas li .n{font-size:12.5px;color:var(--mute);width:18px;flex:none;padding-top:3px;font-variant-numeric:tabular-nums}
+.ideas li b{display:block;font-size:16px;line-height:1.4}
+.ideas li span.s{display:block;color:var(--soft);font-size:14.5px;margin-top:3px;text-wrap:pretty}
+.bar{position:relative;z-index:5;margin:calc(-18px - env(safe-area-inset-top)) calc(-1 * max(24px,env(safe-area-inset-right))) 0;padding:calc(12px + env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 12px max(24px,env(safe-area-inset-left));background:none}
+.bb{display:flex;gap:8px;align-items:center}
+.bar{gap:12px}.bar>span{line-height:1.4}.lang{flex:none;white-space:nowrap}
+.cbtn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:6px 14px 6px 12px;min-height:36px;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .15s ease,background-color .2s ease,border-color .2s ease}
+.cbtn:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45)}
+.cbtn:active{transform:scale(.96)}
+.cbtn svg{width:18px;height:18px;display:block;color:#fff}
+.cp{position:fixed;inset:0;z-index:20;background:rgba(2,10,18,.6);display:flex;align-items:flex-start;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px 10px}
+.cp[hidden]{display:none}
+.sheet{position:relative;width:100%;max-width:460px;max-height:calc(100svh - 20px);overflow:auto;background:#0b2234;border:1px solid var(--rule);border-radius:20px;padding:22px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:in .25s cubic-bezier(.2,0,0,1) both}}
+.x{position:absolute;top:10px;inset-inline-end:10px;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:none;color:var(--soft);font-size:15px;cursor:pointer}
+.sheet .ask{margin-top:0}.sheet .wah{padding-inline-end:44px}
+.ideas{margin-top:30px}
+.more-info{margin-top:20px;padding:16px;border:1px solid var(--rule);border-radius:16px;background:rgba(255,255,255,.04)}
+.more-info p{color:var(--soft);font-size:15px;text-wrap:pretty;margin-bottom:12px}
+.wah{display:flex;align-items:center;gap:14px}.wl{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--rule);color:#fff;display:grid;place-items:center;flex:none;box-shadow:none}.wl svg{width:26px;height:26px}.num{color:var(--soft);font-size:14px;margin-top:2px;text-align:start}html[dir=rtl] .num{text-align:right}
 .ask h2{font-size:20px;font-weight:700;line-height:1.4;text-wrap:balance}
 .ask>p{color:var(--mute);font-size:14.5px;margin-top:4px}
 .list{margin-top:16px;border-bottom:1px solid var(--rule)}
-.row{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 4px;border-top:1px solid var(--rule);color:#fff;text-decoration:none;transition:background-color .2s ease,padding .2s ease}
+.row{display:flex;align-items:center;gap:14px;min-height:50px;padding:9px 4px;border-top:1px solid var(--rule);color:#fff;text-decoration:none;transition:background-color .2s ease,padding .2s ease}
 .row:hover,.row:focus-visible{background:rgba(255,255,255,.05);padding-inline:12px;outline:none}
 .row:active{background:rgba(255,255,255,.08)}
 .row .n{font-size:12.5px;color:var(--mute);width:18px;flex:none;font-variant-numeric:tabular-nums}
@@ -53,26 +77,18 @@ html[dir=rtl] .row .go{transform:scaleX(-1)}
 .mail{margin-top:10px;text-align:center;font-size:13px;color:var(--mute);direction:ltr;user-select:all}
 footer{margin-top:34px;text-align:center;color:var(--mute);font-size:13.5px;line-height:1.7;text-wrap:balance}
 @media (prefers-reduced-motion:no-preference){
- .id,.ask,.more,footer{animation:in .7s cubic-bezier(.2,0,0,1) both}
+ .id,.ideas,footer{animation:in .7s cubic-bezier(.2,0,0,1) both}
  .ask{animation-delay:.08s}.more{animation-delay:.14s}footer{animation-delay:.2s}
  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="page">
-  <div class="bar"><span class="d" data-t="conf"></span><button class="lang d" id="lang" type="button">English</button></div>
-
-  <section class="id">
-    <div class="av" role="img" id="av"></div>
-    <h1 class="d" data-t="name"></h1>
-    <p class="role" data-t="role"></p>
-    <p class="ev"><b class="d" data-t="title"></b><span data-t="sub"></span></p>
-  </section>
-
+<div class="cp" id="cp" hidden>
+ <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cph">
+  <button class="x" id="cpx" type="button" aria-label="close">✕</button>
   <section class="ask">
-    <div class="wah"><span class="wl" id="wl"></span><div><h2 class="d" data-t="ask"></h2><p class="num" dir="ltr">WhatsApp · +7 919 826 83 65</p></div></div>
+    <div class="wah"><span class="wl" id="wl"></span><div><h2 class="d" id="cph" data-t="ask"></h2><p class="num" dir="ltr">WhatsApp · +7 919 826 83 65</p></div></div>
     <p data-t="lead"></p>
     <nav class="list" id="list"></nav>
   </section>
@@ -83,6 +99,26 @@ footer{margin-top:34px;text-align:center;color:var(--mute);font-size:13.5px;line
   </div>
   <p class="mail">mahmoudtelep6@gmail.com</p>
 
+ </div>
+</div>
+<div class="bg" aria-hidden="true"></div>
+<div class="page">
+  <div class="bar"><span class="d" data-t="conf"></span><div class="bb"><button class="lang d" id="lang" type="button">English</button><button class="cbtn d" id="cbtn" type="button"><span id="cbi"></span><span data-t="cta"></span></button></div></div>
+
+  <section class="id">
+    <div class="av" role="img" id="av"></div>
+    <h1 class="d" data-t="name"></h1>
+    <p class="role" data-t="role"></p>
+    <p class="ev"><b class="d" data-t="title"></b><span data-t="sub"></span></p>
+  </section>
+
+  <section class="ideas">
+    <h2 class="d" data-t="ih"></h2>
+    <div class="sp" id="sp"></div>
+    <ol id="ideas"></ol>
+    <div class="more-info"><p data-t="mi"></p><button class="cbtn d" id="cbtn2" type="button"><span id="cbi2"></span><span data-t="mib"></span></button></div>
+  </section>
+
   <footer data-t="foot"></footer>
 </div>
 <script>
@@ -91,18 +127,28 @@ const T={
  ar:{dir:"rtl",other:"English",conf:"مؤتمر الأمم المتحدة للمياه 2026 · أبوظبي",
   name:"محمود طلب زايد",role:"ضابط بحري وباحث في تأثير الحروب والخلافات السياسية على البحار والنقل البحري والأمن المائي",
   title:"من البحر والنهر إلى ماء الشرب",sub:"تأثير الحروب والخلافات السياسية على الأمن المائي",
+  cta:"تواصل معي",
+  mi:"هذه الأفكار باختصار. ولديّ التفاصيل الكاملة لكل فكرة، والكلمة كاملة بالأرقام والأمثلة، ويسعدني أن أشاركها معك.",mib:"اطلب التفاصيل",
   ask:"في أي موضوع تحب أن نتواصل؟",lead:"اختر الموضوع، وتفتح محادثة واتساب معي مباشرة.",
   email:"راسلني بالإيميل",save:"احفظ رقمي",
   hi:"مرحبًا محمود، قرأت أفكارك في مؤتمر الأمم المتحدة للمياه، وأحب أن أتواصل معك بخصوص: ",
   topics:["رأيي في الأفكار","تعاون في بحث أو مشروع","دعوة لفعالية أو مؤتمر","شراكة أو فرصة عمل","تعارف وتواصل"],
+  ih:"ثماني أفكار لحماية ماء الشرب",
+  sp:["أنا ضابط بحري. عملت على السفن وفي الموانئ، وأتابع ما يحدث في البحر كل يوم.","في 2026 اقتربت الحرب من ماء الشرب. سفن تجارية قُصفت واحترقت وغرقت، وبقع زيت رصدتها الأقمار الصناعية، واقترب الزيت من محطة تحلية في الإمارات بنحو كيلومترين. وفي الخليج يأتي أغلب ماء الشرب من البحر، عبر محطات التحلية.","لذلك لا أرى أمن البحر وأمن الماء ملفين منفصلين. فالحرب في البحر قد تصل إلى محطات التحلية، وتهدد الماء الذي يشربه الناس. وهذه ثماني أفكار عملية، يمكن أن يبدأ بعضها الآن، وأحب أن أسمع رأيك فيها."],
+  ideas:[["اتفاق يمنع استهداف محطات التحلية","الماء خارج الحرب، أمام العالم كله."],["إنذار يصل إلى المحطة قبل التلوث","نوع المادة، وبعدها عن المأخذ، ووقت وصولها."],["ممر آمن لسفن الإنقاذ والتنظيف","تُسحب السفينة أولًا، ثم يُحل الخلاف."],["النيل ليس ثمنًا لأي خلاف","اتفاق ملزم، وبيانات سدود مفتوحة للجميع."],["مسافة أمان حول ماء الشرب","إبعاد الناقلات العابرة عن أهم المآخذ."],["سحب الوقود من السفن الغارقة","نبدأ بالسفن الأخطر على المحطات."],["نجدة للماء خلال 24 ساعة","قطع الغيار وفرق الإصلاح والمحطات العائمة، جاهزة قبل الأزمة."],["ملف إثبات من اليوم الأول","حتى يعرف العالم من لوّث البحر، ويُحاسَب."]],
   foot:"قد نختلف على السياسة والحدود، لكننا جميعًا نشرب الماء."},
  en:{dir:"ltr",other:"العربية",conf:"2026 UN Water Conference · Abu Dhabi",
   name:"Mahmoud Teleb Zaied",role:"Maritime officer and researcher on how wars and political disputes affect the seas, shipping and water security",
   title:"From the Sea and the River to Drinking Water",sub:"How wars and political disputes affect water security",
+  cta:"Contact me",
+  mi:"These are the ideas in brief. I have the full details of each idea, and the full talk with figures and examples, and I would be glad to share them with you.",mib:"Ask for the details",
   ask:"What would you like to talk about?",lead:"Choose a topic, and a WhatsApp chat with me opens directly.",
   email:"Email me",save:"Save my number",
   hi:"Hello Mahmoud, I read your ideas at the UN Water Conference, and I would like to get in touch about: ",
   topics:["My view on the ideas","Research or project collaboration","An event or conference invitation","Partnership or job opportunity","Getting to know each other"],
+  ih:"Eight Ideas to Protect Drinking Water",
+  sp:["I am a maritime officer. I have worked on ships and in ports, and I follow what happens at sea every day.","In 2026, war came close to drinking water. Commercial ships were struck, burned and sunk, satellites detected oil slicks, and oil came within about two kilometres of a desalination plant in the UAE. In the Gulf, most drinking water comes from the sea, through desalination plants.","So I do not see sea security and water security as separate files. War at sea can reach desalination plants and threaten the water people drink. Here are eight practical ideas, some of which can start now, and I would like to hear your view."],
+  ideas:[["An agreement to stop targeting desalination plants","Water outside the war, before the whole world."],["A warning that reaches the plant before the pollution","The type of substance, its distance from the intake, and its arrival time."],["A safe corridor for salvage and clean-up vessels","Tow the ship to safety first, then settle the dispute."],["The Nile is not the price of any dispute","A binding agreement, and dam data open to everyone."],["A safety distance around drinking water","Routing transiting tankers away from the most important intakes."],["Removing fuel from sunken ships","Starting with the ships most dangerous to the plants."],["Water relief within 24 hours","Spare parts, repair teams and floating plants, ready before the crisis."],["An evidence file from day one","So the world knows who polluted the sea, and they are held accountable."]],
   foot:"We may disagree on politics and borders, but we all drink water."}
 };
 const WAI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5 5.1-1.3A9.9 9.9 0 1 0 12.04 2zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .8.8-2.95-.2-.3a8.2 8.2 0 1 1 6.9 3.78zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.19-.54.06a6.7 6.7 0 0 1-3.34-2.92c-.25-.43.25-.4.72-1.34.08-.16.04-.3-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 0 0-.66.31 2.8 2.8 0 0 0-.87 2.07 4.85 4.85 0 0 0 1.02 2.58 11.1 11.1 0 0 0 4.25 3.75c1.58.68 2.2.74 2.99.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>';
@@ -113,11 +159,19 @@ const $=s=>document.querySelector(s);
 function render(){
   const t=T[L]; document.documentElement.lang=L; document.documentElement.dir=t.dir;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
-  $('#lang').textContent=t.other; $('#wl').innerHTML=WAI; $('#av').setAttribute('aria-label',t.name);
+  $('#cbi').innerHTML=WAI; $('#cbi2').innerHTML=WAI; $('#lang').textContent=t.other; $('#wl').innerHTML=WAI; $('#av').setAttribute('aria-label',t.name);
+  $('#sp').innerHTML=t.sp.map(x=>`<p>${x}</p>`).join('');
+  $('#ideas').innerHTML=t.ideas.map((x,i)=>`<li><span class="n">0${i+1}</span><div><b class="d">${x[0]}</b><span class="s">${x[1]}</span></div></li>`).join('');
   $('#list').innerHTML=t.topics.map((x,i)=>`<a class="row" href="https://wa.me/${WA}?text=${encodeURIComponent(t.hi+x)}" target="_blank" rel="noopener"><span class="n">0${i+1}</span><span class="t d">${x}</span>${WAI}<span class="go" aria-hidden="true">›</span></a>`).join('');
   $('#em').href=`mailto:${EMAIL}?subject=${encodeURIComponent(L==='ar'?'تواصل · مؤتمر المياه 2026':'Hello · Water Conference 2026')}`;
   document.title=t.name+' · '+T[L==='ar'?'en':'ar'].name;
 }
+const cp=$('#cp');
+function openCp(){cp.hidden=false;document.body.style.overflow='hidden';$('#cpx').focus();}
+function closeCp(){cp.hidden=true;document.body.style.overflow='';$('#cbtn').focus();}
+$('#cbtn').onclick=openCp; $('#cbtn2').onclick=openCp; $('#cpx').onclick=closeCp;
+cp.addEventListener('click',e=>{if(e.target===cp)closeCp();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!cp.hidden)closeCp();});
 $('#lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('lang',L)}catch(e){}render();};
 render();
 </script>
